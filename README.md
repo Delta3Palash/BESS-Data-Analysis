@@ -1,20 +1,36 @@
-# BESS-Data Analysis
-Battery Energy Storage System (BESS) Fault Detection and Analysis
-# 🔋 Battery Energy Storage System (BESS) Fault Detection and Operational Analysis
+# 🔋 BESS Data Analysis Platform
 
-This repository presents a complete analysis of BESS (Battery Energy Storage System) data using Python. The goal is to detect operational anomalies, monitor system health, and support performance optimization using time-series data and statistical techniques.
+**Battery Energy Storage System (BESS) Fault Detection, Analysis, and Management**
+
+This repository provides a comprehensive platform for BESS data analysis, including:
+- 📊 **Data Analysis**: Fault detection and operational analysis using time-series data
+- 🔧 **Configuration Management**: Battery configuration and system parameters
+- 🏭 **Manufacturing Tracking**: Production stage monitoring and quality control
+- 🧪 **Simulation Platform**: BESS simulation and testing capabilities
 
 ---
 
 ## 📁 Project Structure
 
-BESS-Project/
+```
+BESS-Data-Analysis/
 ├── README.md
-├── data/
-│ ├── BESS_data_task1.csv
-│ └── BESS_data_task2.csv
-├── notebooks/
-│ └── BESS_Analysis.ipynb
+├── requirements.txt
+├── run_backend.sh
+├── backend/                      # FastAPI Backend
+│   ├── main.py                   # API entry point
+│   ├── README.md                 # Backend documentation
+│   ├── routers/                  # API endpoints
+│   │   ├── configurator.py       # Configuration management
+│   │   ├── manufacturing.py      # Manufacturing tracking
+│   │   └── simulator.py          # Simulation platform
+│   ├── schemas/                  # Pydantic models
+│   ├── services/                 # Business logic
+│   └── models/                   # Database models (future)
+├── BESS_Data_Analysis.ipynb      # Analysis notebook
+├── Bess data task 1.csv          # Operational fault data
+└── BESS_data_task2.csv           # Warning analysis data
+```
 
 ---
 
@@ -55,34 +71,137 @@ BESS-Project/
 
 ##  Tools & Technologies Used
 
+### Data Analysis
 - Python 3.x
 - Jupyter Notebook
 - Pandas, NumPy
-- Seaborn, Matplotlib
+- Seaborn, Matplotlib, hvplot
+
+### Backend API
+- FastAPI - Modern, high-performance web framework
+- Pydantic - Data validation using Python type hints
+- Uvicorn - ASGI server for production
 
 ---
 
-##  How to Run This Project
+## 🚀 Quick Start
 
-1. Clone the repository
+### Data Analysis
+
+1. **Clone the repository**
 ```bash
-git clone https://github.com/your-username/BESS-Project.git
-cd BESS-Project
-2. Install Python dependencies (if needed)
+git clone https://github.com/Delta3Palash/BESS-Data-Analysis.git
+cd BESS-Data-Analysis
+```
+
+2. **Install dependencies**
 ```bash
-pip install pandas numpy matplotlib seaborn
-3. Launch the notebook
+pip install -r requirements.txt
+```
+
+3. **Launch the Jupyter notebook**
 ```bash
-jupyter notebook notebooks/BESS_Analysis.ipynb
+jupyter notebook BESS_Data_Analysis.ipynb
+```
+
+### Backend API
+
+1. **Run the backend server**
+```bash
+./run_backend.sh
+```
+
+Or manually:
+```bash
+python backend/main.py
+```
+
+2. **Access the API**
+- API: http://localhost:8000
+- Interactive Docs: http://localhost:8000/docs
+- Health Check: http://localhost:8000/health
+
+### API Features
+
+#### 🔧 Configurator (`/api/configurator`)
+- Create and manage battery configurations
+- Define system parameters and safety thresholds
+- Track configuration versions
+
+#### 🏭 Manufacturing (`/api/manufacturing`)
+- Track manufacturing stages (cell assembly → shipping)
+- Monitor production batches
+- **Pagination & filtering** for efficient data retrieval
+- Quality control tracking
+
+#### 🧪 Simulator (`/api/simulator`)
+- Configure simulation scenarios (charge-discharge, fault detection, thermal analysis)
+- Queue and monitor simulation runs
+- **Pagination & filtering** for simulation data
+- Analyze results and detect anomalies
+
+**See [backend/README.md](backend/README.md) for detailed API documentation.**
+
 ---
-## Skills demonstrated
+## 💡 Skills Demonstrated
 
-Time-series data analysis
+### Data Analysis
+- Time-series data analysis and pattern recognition
+- Energy systems diagnostics (SOC, current imbalance, voltage warnings)
+- Python scripting for data cleaning, feature extraction, and visualization
+- Statistical analysis and anomaly detection
+- Clear communication of findings using plots and summaries
 
-Energy systems diagnostics (SOC, current imbalance, voltage warnings)
+### Backend Development
+- RESTful API design with FastAPI
+- Clean architecture (routers → services → schemas)
+- Pagination and filtering implementation
+- Comprehensive API documentation
+- Domain-driven design (configurator, manufacturing, simulator)
 
-Python scripting for data cleaning, feature extraction, and visualization
+---
 
-Statistical analysis and anomaly detection
+## 📚 API Examples
 
-Clear communication of findings using plots and summaries
+### Create Battery Configuration
+```bash
+curl -X POST "http://localhost:8000/api/configurator/battery-configs" \
+  -H "Content-Type: application/json" \
+  -d '{"name": "BESS-720V-200Ah", "nominal_voltage": 720.0, "capacity": 200.0, "min_soc": 10.0, "max_soc": 90.0, "max_charge_current": 1779.0, "max_discharge_current": 1779.0}'
+```
+
+### List Manufacturing Stages (Paginated & Filtered)
+```bash
+curl "http://localhost:8000/api/manufacturing/stages?page=1&page_size=10&status=in_progress"
+```
+
+### Create Simulation Run
+```bash
+curl -X POST "http://localhost:8000/api/simulator/runs" \
+  -H "Content-Type: application/json" \
+  -d '{"config_id": 1, "notes": "Testing charge-discharge cycle"}'
+```
+
+---
+
+## 🔮 Future Enhancements
+
+- [ ] Database integration (PostgreSQL/SQLAlchemy)
+- [ ] Real-time monitoring dashboard
+- [ ] Authentication & authorization
+- [ ] WebSocket support for live simulation updates
+- [ ] Integration with actual BESS hardware
+- [ ] Advanced analytics and ML-based fault prediction
+- [ ] Data export (CSV, Excel, PDF reports)
+
+---
+
+## 📄 License
+
+MIT License - see LICENSE file for details
+
+## 👤 Author
+
+**Delta3Palash**
+- GitHub: [@Delta3Palash](https://github.com/Delta3Palash)
+- Repository: [BESS-Data-Analysis](https://github.com/Delta3Palash/BESS-Data-Analysis)
