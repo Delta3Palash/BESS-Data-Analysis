@@ -1,0 +1,281 @@
+/* App Styles */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Navigation */
+.navigation {
+  background: #2c3e50;
+  color: white;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-brand h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  transition: background 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  background: #34495e;
+}
+
+/* Dashboard */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.health-indicator {
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.health-indicator.healthy {
+  background: #27ae60;
+  color: white;
+}
+
+.health-indicator.unhealthy {
+  background: #e74c3c;
+  color: white;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background: white;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.card h2 {
+  margin-top: 0;
+  color: #2c3e50;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  font-weight: bold;
+  margin: 1rem 0;
+}
+
+.status-badge.normal {
+  background: #27ae60;
+  color: white;
+}
+
+.status-badge.warning {
+  background: #f39c12;
+  color: white;
+}
+
+.status-badge.caution {
+  background: #e67e22;
+  color: white;
+}
+
+.metrics, .stats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.metric, .stat-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #ecf0f1;
+}
+
+.service-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem;
+  margin: 0.5rem 0;
+  background: #f8f9fa;
+  border-radius: 4px;
+}
+
+.service-status.healthy {
+  color: #27ae60;
+  font-weight: bold;
+}
+
+.service-status.unhealthy {
+  color: #e74c3c;
+  font-weight: bold;
+}
+
+/* Data Explorer */
+.data-table-container {
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid #ecf0f1;
+}
+
+.data-table th {
+  background: #34495e;
+  color: white;
+  font-weight: bold;
+}
+
+.data-table tbody tr:hover {
+  background: #f8f9fa;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.pagination button {
+  padding: 0.5rem 1rem;
+  background: #3498db;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.pagination button:disabled {
+  background: #bdc3c7;
+  cursor: not-allowed;
+}
+
+/* Analysis */
+.analysis-controls {
+  margin: 1rem 0;
+}
+
+.analysis-controls button {
+  padding: 0.75rem 1.5rem;
+  background: #3498db;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.analysis-controls button:disabled {
+  background: #bdc3c7;
+  cursor: not-allowed;
+}
+
+.analysis-results {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.summary-card, .recommendations-card, .anomalies-card {
+  background: white;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.anomaly-item {
+  background: #f8f9fa;
+  padding: 1rem;
+  margin: 0.5rem 0;
+  border-left: 4px solid #3498db;
+  border-radius: 4px;
+}
+
+.anomaly-item.high {
+  border-left-color: #e74c3c;
+}
+
+.anomaly-item.medium {
+  border-left-color: #f39c12;
+}
+
+.severity-badge {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: bold;
+}
+
+.severity-badge.high {
+  background: #e74c3c;
+  color: white;
+}
+
+.severity-badge.medium {
+  background: #f39c12;
+  color: white;
+}
+
+.severity-badge.low {
+  background: #3498db;
+  color: white;
+}
+
+/* Loading and Error States */
+.loading, .error, .no-data {
+  text-align: center;
+  padding: 2rem;
+}
+
+.error {
+  color: #e74c3c;
+}
